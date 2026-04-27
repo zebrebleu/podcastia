@@ -28,4 +28,4 @@ D'autres épisodes seront ajoutés au fur et à mesure.
 
 ## Voir le guide
 
-[GUIDE-GITHUB.md](./GUIDE-GITHUB.md) — comment publier le site et ajouter des épisodes.
+[GUIDE-GITHUB.md](./GUIDE-GITHUB.md) — comment publier le site et ajouter des épisodes
