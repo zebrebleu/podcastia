@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio·IA — Podcast d'apprentissage</title>
+<meta name="description" content="Apprendre l'intelligence artificielle en podcast, dialogue à 2 voix.">
+<meta name="theme-color" content="#0d0c0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0c0a; --bg-card: #15140f; --bg-elev: #1c1a14;
+    --ink: #f3ead4; --ink-mute: #8c8676; --ink-dim: #5a564b;
+    --accent: #d97a3c; --accent-2: #e8b75c; --line: #2a2720;
+    --voice-a: #d97a3c; --voice-b: #5fa8a3; --radius: 4px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { background: var(--bg); color: var(--ink); font-family: 'Fraunces', serif; min-height: 100vh; }
+  body {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 20% 0%, rgba(217,122,60,0.08), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 100%, rgba(95,168,163,0.06), transparent 60%);
+    padding: 20px 16px 80px;
+  }
+  .grain {
+    position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; position: relative; z-index: 2; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;
+    padding-bottom: 24px; border-bottom: 1px solid var(--line); margin-bottom: 32px; }
+  .brand { display: flex; flex-direction: column; gap: 6px; }
+  .brand-mark { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em;
+    color: var(--ink-mute); text-transform: uppercase; }
+  .brand-title { font-family: 'Fraunces', serif; font-weight: 800; font-size: 36px; line-height: 1;
+    letter-spacing: -0.02em; font-style: italic; }
+  .brand-title em { color: var(--accent); font-style: normal; }
+  .header-meta { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-dim);
+    text-align: right; line-height: 1.6; }
+  .pulse-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent-2); margin-right: 6px; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+  .grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px; }
+  @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+  .panel { background: var(--bg-card); border: 1px solid var(--line); padding: 20px; border-radius: var(--radius); }
+  .panel-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.2em;
+    color: var(--ink-mute); text-transform: uppercase; margin-bottom: 12px; }
+  .episode-list { display: flex; flex-direction: column; gap: 8px; }
+  .episode { background: transparent; border: 1px solid var(--line); color: var(--ink);
+    text-align: left; padding: 14px; font-family: 'Fraunces', serif; font-size: 15px;
+    cursor: pointer; transition: all 0.2s ease; border-radius: var(--radius);
+    width: 100%; }
+  .episode:hover { border-color: var(--accent); background: rgba(217,122,60,0.05); }
+  .episode.active { border-color: var(--accent); background: rgba(217,122,60,0.1); }
+  .episode-top { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .episode-num { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-mute); }
+  .episode.active .episode-num { color: var(--accent); }
+  .episode-level { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.15em;
+    margin-left: auto; padding: 2px 6px; border: 1px solid var(--line);
+    color: var(--ink-mute); text-transform: uppercase; }
+  .episode-title { font-size: 15px; line-height: 1.3; font-weight: 600; }
+  .episode-meta { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-dim); margin-top: 4px; }
+  .player { background: var(--bg-card); border: 1px solid var(--line);
+    padding: 24px; border-radius: var(--radius); min-height: 400px;
+    display: flex; flex-direction: column; }
+  .player-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; gap: 12px; color: var(--ink-dim); }
+  .player-empty-art { width: 100px; height: 100px; border: 1px solid var(--line); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; position: relative; }
+  .player-empty-art::before { content: ''; position: absolute; inset: 12px; border: 1px solid var(--line); border-radius: 50%; }
+  .player-empty-art::after { content: ''; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
+  .player-empty-text { font-family: 'Fraunces', serif; font-style: italic; font-size: 16px; }
+  .player-header { padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+  .ep-meta { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-mute); letter-spacing: 0.15em; }
+  .ep-title { font-family: 'Fraunces', serif; font-weight: 600; font-size: 24px;
+    letter-spacing: -0.01em; line-height: 1.15; margin-top: 6px; }
+  .ep-desc { font-size: 14px; color: var(--ink-mute); margin-top: 8px; line-height: 1.4; font-style: italic; }
+  .voices { display: flex; gap: 12px; margin-bottom: 16px; padding: 12px;
+    background: var(--bg-elev); border-radius: var(--radius); }
+  .voice-info { flex: 1; display: flex; align-items: center; gap: 8px; }
+  .voice-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .voice-dot.a { background: var(--voice-a); }
+  .voice-dot.b { background: var(--voice-b); }
+  .voice-name { font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    letter-spacing: 0.1em; color: var(--ink-mute); text-transform: uppercase; }
+  .voice-name strong { color: var(--ink); font-weight: 600; }
+  .audio-controls { display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+    padding: 14px; background: var(--bg-elev); border-radius: var(--radius); }
+  .play-btn { width: 48px; height: 48px; border-radius: 50%; border: none;
+    background: var(--accent); color: var(--bg); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s ease; flex-shrink: 0; }
+  .play-btn:active { transform: scale(0.95); }
+  .play-btn svg { width: 18px; height: 18px; }
+  .progress-area { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+  .progress-bar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden;
+    cursor: pointer; position: relative; }
+  .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s; }
+  .progress-meta { display: flex; justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-mute); }
+  .speed-btn { background: transparent; border: 1px solid var(--line); color: var(--ink-mute);
+    padding: 6px 10px; font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    cursor: pointer; border-radius: var(--radius); }
+  .transcript-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.2em;
+    color: var(--ink-mute); text-transform: uppercase; margin-bottom: 12px; }
+  .transcript { flex: 1; max-height: 60vh; overflow-y: auto; padding-right: 4px;
+    display: flex; flex-direction: column; gap: 14px; }
+  .transcript::-webkit-scrollbar { width: 4px; }
+  .transcript::-webkit-scrollbar-track { background: var(--bg-elev); }
+  .transcript::-webkit-scrollbar-thumb { background: var(--line); }
+  .line { display: flex; gap: 12px; opacity: 0.5; transition: opacity 0.3s ease; cursor: pointer;
+    padding: 4px 0; }
+  .line.active { opacity: 1; }
+  .line.spoken { opacity: 0.7; }
+  .speaker { flex-shrink: 0; width: 56px; padding-top: 3px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+  .speaker.a { color: var(--voice-a); }
+  .speaker.b { color: var(--voice-b); }
+  .line-text { font-family: 'Fraunces', serif; font-size: 16px; line-height: 1.55;
+    color: var(--ink); flex: 1; min-width: 0; }
+  .line.active .line-text { background: linear-gradient(to right, rgba(217,122,60,0.08), transparent);
+    padding: 4px 8px; margin: -4px -8px; border-radius: 3px; }
+  .loading-state { padding: 40px 20px; text-align: center; color: var(--ink-mute); font-style: italic; }
+  .err-state { padding: 20px; background: rgba(217,122,60,0.1); border: 1px solid var(--accent);
+    color: var(--accent-2); border-radius: var(--radius); font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line);
+    text-align: center; font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--ink-dim); letter-spacing: 0.15em; }
+  @media (max-width: 600px) {
+    .brand-title { font-size: 28px; }
+    .header-meta { font-size: 9px; }
+    .ep-title { font-size: 20px; }
+    .line-text { font-size: 15px; }
+    .speaker { width: 48px; }
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <span class="brand-mark">APPRENDRE L'IA · EN PODCAST</span>
+      <h1 class="brand-title">Studio<em>·</em>IA</h1>
+    </div>
+    <div class="header-meta">
+      <div><span class="pulse-dot"></span>HORS-LIGNE · OFFLINE</div>
+      <div>FORMAT · DIALOGUE 2 VOIX</div>
+      <div id="epCount">— ÉPISODES</div>
+    </div>
+  </header>
+
+  <div class="grid">
+
+    <aside class="panel">
+      <div class="panel-label">— Épisodes disponibles</div>
+      <div class="episode-list" id="episodeList">
+        <div class="loading-state">Chargement…</div>
+      </div>
+    </aside>
+
+    <section class="player" id="player">
+      <div class="player-empty" id="playerEmpty">
+        <div class="player-empty-art"></div>
+        <div class="player-empty-text">Choisis un épisode pour commencer</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.15em;color:var(--ink-dim);text-transform:uppercase;">Léa & Marc t'attendent</div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>STUDIO·IA — UN PODCAST PÉDAGOGIQUE EN FRANÇAIS · 100% HORS-LIGNE</footer>
+</div>
+
+<script>
+let allEpisodes = [];
+let currentEpisode = null;
+let currentLineIndex = 0;
+let isPlaying = false;
+let voices = [];
+let voiceA = null, voiceB = null;
+let playbackRate = 1;
+
+function loadVoices() {
+  voices = speechSynthesis.getVoices();
+  const frVoices = voices.filter(v => v.lang.startsWith('fr'));
+  if (frVoices.length >= 2) {
+    voiceA = frVoices.find(v => /female|femme|amelie|audrey|virginie|marie/i.test(v.name)) || frVoices[0];
+    voiceB = frVoices.find(v => /male|homme|thomas|nicolas|paul|daniel/i.test(v.name) && v !== voiceA) || frVoices[1] || frVoices[0];
+  } else if (frVoices.length === 1) {
+    voiceA = frVoices[0]; voiceB = frVoices[0];
+  } else {
+    voiceA = voices[0]; voiceB = voices[1] || voices[0];
+  }
+}
+speechSynthesis.onvoiceschanged = loadVoices;
+loadVoices();
+
+// Charger les épisodes depuis episodes.json
+fetch('episodes.json')
+  .then(r => {
+    if (!r.ok) throw new Error("Fichier episodes.json introuvable");
+    return r.json();
+  })
+  .then(data => {
+    allEpisodes = data.episodes || [];
+    renderEpisodeList();
+    document.getElementById('epCount').textContent = allEpisodes.length + ' ÉPISODES';
+  })
+  .catch(e => {
+    document.getElementById('episodeList').innerHTML = `<div class="err-state">Erreur : ${e.message}</div>`;
+  });
+
+function renderEpisodeList() {
+  const list = document.getElementById('episodeList');
+  if (allEpisodes.length === 0) {
+    list.innerHTML = '<div class="loading-state">Aucun épisode pour le moment</div>';
+    return;
+  }
+  list.innerHTML = '';
+  allEpisodes.forEach((ep, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'episode';
+    btn.dataset.id = ep.id;
+    const wordCount = ep.lines.reduce((s, l) => s + l.text.split(/\s+/).length, 0);
+    const estMin = Math.max(1, Math.round(wordCount / 150));
+    btn.innerHTML = `
+      <div class="episode-top">
+        <span class="episode-num">EP ${String(i+1).padStart(2,'0')}</span>
+        <span class="episode-level">${escapeHtml(ep.level || '—')}</span>
+      </div>
+      <div class="episode-title">${escapeHtml(ep.title)}</div>
+      <div class="episode-meta">${ep.lines.length} répliques · ~${estMin} min</div>
+    `;
+    btn.onclick = () => selectEpisode(ep, btn);
+    list.appendChild(btn);
+  });
+}
+
+function selectEpisode(ep, btnEl) {
+  document.querySelectorAll('.episode').forEach(x => x.classList.remove('active'));
+  btnEl.classList.add('active');
+  stopPlayback();
+  currentEpisode = ep;
+  currentLineIndex = 0;
+  renderEpisode(ep);
+}
+
+function renderEpisode(ep) {
+  const totalWords = ep.lines.reduce((s, l) => s + l.text.split(/\s+/).length, 0);
+  const estMin = Math.max(1, Math.round(totalWords / 150));
+
+  const linesHtml = ep.lines.map((l, i) => `
+    <div class="line" data-i="${i}">
+      <div class="speaker ${l.speaker === 'LEA' ? 'a' : 'b'}">${l.speaker}</div>
+      <div class="line-text">${escapeHtml(l.text)}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('player').innerHTML = `
+    <div class="player-header">
+      <div class="ep-meta">${ep.lines.length} RÉPLIQUES · ~${estMin} MIN · ${escapeHtml(ep.level || '').toUpperCase()}</div>
+      <h2 class="ep-title">${escapeHtml(ep.title)}</h2>
+      ${ep.description ? `<div class="ep-desc">${escapeHtml(ep.description)}</div>` : ''}
+    </div>
+    <div class="voices">
+      <div class="voice-info"><div class="voice-dot a"></div><div class="voice-name"><strong>LÉA</strong> · animatrice</div></div>
+      <div class="voice-info"><div class="voice-dot b"></div><div class="voice-name"><strong>MARC</strong> · expert</div></div>
+    </div>
+    <div class="audio-controls">
+      <button class="play-btn" id="playBtn" aria-label="Lecture">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <div class="progress-area">
+        <div class="progress-bar" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-meta">
+          <span id="currentLine">0 / ${ep.lines.length}</span>
+          <span id="currentSpeaker">—</span>
+        </div>
+      </div>
+      <button class="speed-btn" id="speedBtn">${playbackRate}×</button>
+    </div>
+    <div class="transcript-label">— Transcription</div>
+    <div class="transcript" id="transcript">${linesHtml}</div>
+  `;
+
+  document.getElementById('playBtn').onclick = togglePlayback;
+  document.getElementById('speedBtn').onclick = cycleSpeed;
+  document.getElementById('progressBar').onclick = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const pct = (e.clientX - rect.left) / rect.width;
+    jumpTo(Math.floor(pct * ep.lines.length));
+  };
+  document.querySelectorAll('.line').forEach(el => {
+    el.onclick = () => jumpTo(parseInt(el.dataset.i));
+  });
+}
+
+function togglePlayback() {
+  if (!currentEpisode) return;
+  if (isPlaying) {
+    speechSynthesis.cancel();
+    isPlaying = false;
+    updatePlayButton();
+  } else {
+    isPlaying = true;
+    updatePlayButton();
+    playLine(currentLineIndex);
+  }
+}
+
+function playLine(idx) {
+  if (!isPlaying || !currentEpisode || idx >= currentEpisode.lines.length) {
+    isPlaying = false;
+    updatePlayButton();
+    return;
+  }
+  currentLineIndex = idx;
+  const line = currentEpisode.lines[idx];
+  const utt = new SpeechSynthesisUtterance(line.text);
+  utt.lang = 'fr-FR';
+  utt.rate = playbackRate;
+  utt.pitch = line.speaker === 'LEA' ? 1.05 : 0.92;
+  if (line.speaker === 'LEA' && voiceA) utt.voice = voiceA;
+  else if (voiceB) utt.voice = voiceB;
+  utt.onend = () => { if (isPlaying) playLine(idx + 1); };
+  utt.onerror = () => { isPlaying = false; updatePlayButton(); };
+  highlightLine(idx);
+  speechSynthesis.speak(utt);
+}
+
+function highlightLine(idx) {
+  if (!currentEpisode) return;
+  document.querySelectorAll('.line').forEach((el, i) => {
+    el.classList.remove('active');
+    if (i < idx) el.classList.add('spoken');
+    else el.classList.remove('spoken');
+    if (i === idx) {
+      el.classList.add('active');
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+  const line = currentEpisode.lines[idx];
+  const cl = document.getElementById('currentLine');
+  const cs = document.getElementById('currentSpeaker');
+  const pf = document.getElementById('progressFill');
+  if (cl) cl.textContent = `${idx + 1} / ${currentEpisode.lines.length}`;
+  if (cs) cs.textContent = line.speaker;
+  if (pf) pf.style.width = `${Math.round(((idx + 1) / currentEpisode.lines.length) * 100)}%`;
+}
+
+function jumpTo(idx) {
+  if (!currentEpisode) return;
+  speechSynthesis.cancel();
+  currentLineIndex = Math.max(0, Math.min(idx, currentEpisode.lines.length - 1));
+  if (isPlaying) {
+    setTimeout(() => playLine(currentLineIndex), 80);
+  } else {
+    highlightLine(currentLineIndex);
+  }
+}
+
+function cycleSpeed() {
+  const rates = [1, 1.25, 1.5, 0.85];
+  const i = rates.indexOf(playbackRate);
+  playbackRate = rates[(i + 1) % rates.length];
+  const sb = document.getElementById('speedBtn');
+  if (sb) sb.textContent = playbackRate + '×';
+  if (isPlaying) {
+    speechSynthesis.cancel();
+    setTimeout(() => playLine(currentLineIndex), 80);
+  }
+}
+
+function updatePlayButton() {
+  const btn = document.getElementById('playBtn');
+  if (!btn) return;
+  btn.innerHTML = isPlaying
+    ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+}
+
+function stopPlayback() {
+  speechSynthesis.cancel();
+  isPlaying = false;
+  currentLineIndex = 0;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+</script>
+</body>
+</html>

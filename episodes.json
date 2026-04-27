@@ -1,0 +1,907 @@
+{
+  "episodes": [
+    {
+      "id": "fondations",
+      "title": "C'est quoi l'IA, vraiment ?",
+      "description": "Définitions, IA faible vs forte, mythes vs réalité, panorama historique.",
+      "level": "Débutant",
+      "duration": "~20 min",
+      "lines": [
+        {
+          "speaker": "LEA",
+          "text": "Bonjour à tous et bienvenue dans Studio·IA, le podcast qui démystifie l'intelligence artificielle. Je suis Léa, et avec moi comme toujours, Marc."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Salut Léa, salut à tous. Aujourd'hui on attaque le tout premier épisode, et on va commencer par la question la plus basique mais aussi la plus mal comprise : c'est quoi, vraiment, l'intelligence artificielle ?"
+        },
+        {
+          "speaker": "LEA",
+          "text": "Justement Marc, j'ai l'impression que tout le monde en parle mais que personne n'est d'accord sur la définition. Quand je dis IA, certains pensent ChatGPT, d'autres pensent Terminator, d'autres encore pensent à leur thermostat connecté."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Et en fait, ils ont tous un peu raison, et tous un peu tort. L'IA, à la base, c'est un domaine de l'informatique qui cherche à faire faire à des machines des choses qui, quand un humain les fait, demandent de l'intelligence."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Donc c'est une définition par comparaison avec nous ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Exactement. Et c'est le premier piège. Parce que dès qu'une machine arrive à faire une tâche, on dit souvent que ce n'est plus de l'intelligence. Calculer une racine carrée, jouer aux échecs, traduire un texte... à chaque fois qu'on y arrive, on déplace le poteau."
+        },
+        {
+          "speaker": "LEA",
+          "text": "C'est ce qu'on appelle l'effet IA, non ? Dès qu'une machine sait faire quelque chose, ce n'est plus impressionnant."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Exactement. Un chercheur a dit une phrase géniale là-dessus : l'intelligence artificielle, c'est tout ce qu'on n'a pas encore réussi à faire. Une fois qu'on l'a fait, ça devient juste de l'informatique."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Bon, mais alors, pour quelqu'un qui débute totalement, comment tu définirais l'IA aujourd'hui, en 2026 ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Je dirais : c'est un ensemble de techniques qui permettent à des programmes d'apprendre à partir de données, et de prendre des décisions ou de générer des contenus sans qu'on leur ait dit explicitement comment faire."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Le mot clé là, c'est apprendre."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Oui, et c'est ce qui distingue l'IA moderne de l'informatique classique. Avant, un programmeur écrivait des règles : si tu vois ça, fais ça. L'IA moderne, on lui montre des exemples, et elle déduit toute seule les règles."
+        },
+        {
+          "speaker": "LEA",
+          "text": "OK, donne-moi un exemple concret, parce que là c'est encore abstrait."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Prends la reconnaissance d'un chat sur une photo. Avec l'informatique classique, il faudrait dire : un chat a deux oreilles pointues, des moustaches, quatre pattes, une queue... et tu vas écrire des centaines de règles."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Et ça ne marcherait jamais bien parce qu'un chat de dos, un chat couché, un chaton, un sphynx... c'est tellement différent."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Voilà. Avec l'IA moderne, tu montres au programme un million de photos étiquetées chat ou pas chat. Et il apprend tout seul à reconnaître les patterns. Sans qu'on lui ait jamais dit ce qui fait qu'un chat est un chat."
+        },
+        {
+          "speaker": "LEA",
+          "text": "C'est presque magique dit comme ça."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Et c'est là le piège. Ce n'est pas magique du tout. C'est des maths, beaucoup de maths, et énormément de calculs. Mais le résultat ressemble à de la magie pour nous parce qu'on ne voit pas le mécanisme."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Marc, on entend souvent parler d'IA faible et d'IA forte. C'est quoi la différence ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "C'est une distinction très importante. L'IA faible, c'est tout ce qu'on a aujourd'hui. Une IA qui sait faire une chose, ou un nombre limité de choses. ChatGPT sait écrire et répondre à des questions. AlphaGo sait jouer au go. Ton GPS sait calculer des itinéraires."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Et chacune de ces IA est complètement nulle pour faire ce que les autres font."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Exactement. ChatGPT ne peut pas conduire ta voiture. Le programme qui conduit ta Tesla ne peut pas écrire un poème. C'est ça, l'IA faible. Spécialisée."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Et l'IA forte alors ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "L'IA forte, ou intelligence artificielle générale, ce serait une IA capable de faire tout ce qu'un humain peut faire intellectuellement. Apprendre n'importe quoi, raisonner sur n'importe quel sujet, comprendre le monde."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Et ça existe ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Non. Pas encore. Et il y a un énorme débat dans la communauté sur quand ça arrivera, ou même si ça arrivera un jour. Certains chercheurs disent dans 10 ans. D'autres disent jamais."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Mais quand on voit ChatGPT répondre à n'importe quelle question, on a quand même l'impression que c'est général, non ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "C'est une excellente remarque, et c'est là que ça devient subtil. Les grands modèles de langage actuels donnent l'illusion d'être généralistes. Mais en réalité, ils ne font qu'une chose : prédire le mot suivant dans un texte."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Attends, c'est tout ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "C'est tout. Mais ils le font tellement bien, et sur tellement de domaines différents, que ça donne l'impression d'une intelligence générale. C'est une question philosophique fascinante : est-ce que prédire parfaitement le mot suivant, c'est comprendre ?"
+        },
+        {
+          "speaker": "LEA",
+          "text": "Ça me fait penser au test de Turing dont on entend parler depuis toujours. C'est encore pertinent en 2026 ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "De moins en moins. Le test de Turing, proposé par Alan Turing en 1950, c'était simple : si une machine peut tenir une conversation au point qu'on ne sait plus si c'est un humain ou pas, alors on peut dire qu'elle est intelligente."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Et aujourd'hui les IA passent ce test sans problème."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Oui, et pourtant personne ne dirait sérieusement que ChatGPT est intelligent au sens humain. Donc le test de Turing, finalement, testait notre crédulité plus que l'intelligence des machines."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Bon, faisons un petit voyage dans le temps. L'IA, ça vient d'où ? C'est récent ou c'est vieux ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Beaucoup plus vieux que les gens le pensent. Le terme intelligence artificielle a été inventé en 1956, lors d'une conférence à Dartmouth aux États-Unis. C'est là que des chercheurs comme John McCarthy et Marvin Minsky ont posé les bases."
+        },
+        {
+          "speaker": "LEA",
+          "text": "1956, donc 70 ans de recherche."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Exactement. Et l'histoire de l'IA n'a pas été une longue progression linéaire. Il y a eu plusieurs vagues, avec des hauts énormes et des bas terribles. On parle d'hivers de l'IA."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Des hivers, c'est-à-dire des périodes où plus personne n'y croyait ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Voilà. Les chercheurs des années 60 pensaient qu'on aurait des robots intelligents en 20 ans. Quand ça n'est pas arrivé, les financements ont été coupés. Premier hiver dans les années 70."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Et après ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Une renaissance dans les années 80 avec les systèmes experts. Encore une déception, deuxième hiver dans les années 90. Et puis, à partir des années 2010, la révolution actuelle avec l'apprentissage profond."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Pourquoi à partir de 2010 et pas avant ? Qu'est-ce qui a changé ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Trois choses sont arrivées en même temps. Premièrement, des quantités énormes de données disponibles grâce à internet. Deuxièmement, des cartes graphiques très puissantes pour faire les calculs. Troisièmement, des algorithmes plus performants."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Donc l'IA d'aujourd'hui, c'est moins une révolution théorique qu'une révolution de moyens ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Largement, oui. Beaucoup des idées de base existaient depuis les années 80. Mais on n'avait ni les données ni la puissance de calcul pour les faire tourner."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Marc, parlons des grands mythes maintenant. Qu'est-ce que les gens croient à tort sur l'IA ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Premier mythe : l'IA pense comme nous. Faux. Une IA qui joue aux échecs ne pense pas du tout comme un humain qui joue aux échecs. Elle calcule des probabilités, elle ne visualise pas le plateau."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Deuxième mythe ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "L'IA est neutre, objective. Faux. Une IA reproduit les biais des données sur lesquelles elle a été entraînée. Si tes données sont biaisées, ton IA le sera aussi. C'est un sujet énorme dont on parlera dans un autre épisode."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Et troisième ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "L'IA va tout remplacer. Très exagéré. L'IA est très bonne pour automatiser certaines tâches, mais beaucoup de métiers demandent des capacités que les IA actuelles n'ont pas du tout, comme la créativité réelle, l'empathie, le jugement contextuel."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Quatrième mythe, peut-être le plus médiatique : l'IA va devenir consciente et nous tuer tous ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Là on entre dans la science-fiction. Aucune IA actuelle n'a la moindre once de conscience. Elles ne ressentent rien, ne veulent rien, ne planifient rien à long terme. C'est de l'imagination collective alimentée par les films."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Mais il y a quand même de vrais risques avec l'IA, non ? Tu n'es pas en train de dire qu'il n'y a aucun problème ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Bien sûr qu'il y a de vrais risques, mais ce ne sont pas ceux des films. Les vrais risques, c'est la désinformation à grande échelle, les biais discriminatoires, la concentration de pouvoir, l'impact sur l'emploi, la surveillance de masse."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Donc des risques bien réels, mais bien différents de Terminator."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Voilà. Et c'est important de bien identifier ces risques pour les traiter sérieusement. La fiction nous distrait des vrais enjeux."
+        },
+        {
+          "speaker": "LEA",
+          "text": "On approche de la fin Marc. Pour quelqu'un qui découvre l'IA aujourd'hui, qu'est-ce qu'il faut retenir de cet épisode ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Première chose : l'IA, c'est apprendre à partir de données, pas exécuter des règles. Deuxième chose : on a aujourd'hui des IA spécialisées très puissantes, mais aucune intelligence générale."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Troisième chose ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "L'IA n'est pas magique, c'est des maths et des calculs à très grande échelle. Quatrième chose : il y a de vrais enjeux de société, mais ce ne sont pas les robots tueurs."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Et dernière chose pour la route ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Méfiez-vous autant des prophètes de malheur que des évangélistes. La réalité est nuancée, fascinante, et mérite qu'on s'y intéresse vraiment."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Magnifique. Dans le prochain épisode, on rentrera dans le vif du sujet avec le machine learning : comment une machine apprend concrètement à partir de données."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Et on verra les trois grandes familles d'apprentissage avec des exemples du quotidien. À très bientôt sur Studio·IA !"
+        }
+      ]
+    },
+    {
+      "id": "ml",
+      "title": "Machine learning : apprendre des données",
+      "description": "Apprentissage supervisé, non supervisé, par renforcement, exemples concrets de la vie quotidienne.",
+      "level": "Débutant",
+      "duration": "~20 min",
+      "lines": [
+        {
+          "speaker": "LEA",
+          "text": "Bienvenue dans Studio·IA, le podcast pour comprendre l'intelligence artificielle. Léa, toujours fidèle au poste, et Marc à mes côtés."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Salut tout le monde. Aujourd'hui on plonge dans le cœur du réacteur de l'IA moderne : le machine learning, l'apprentissage automatique. C'est la base de tout ce qu'on voit aujourd'hui."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Marc, dans l'épisode précédent tu nous as dit que l'IA moderne, c'est apprendre à partir d'exemples plutôt que suivre des règles. Le machine learning, c'est exactement ça ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Exactement. Machine learning, ça veut dire apprentissage automatique. C'est une famille d'algorithmes qui s'améliorent automatiquement avec l'expérience, c'est-à-dire avec des données."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Donne-moi une analogie pour qu'on visualise bien."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Imagine un enfant qui apprend à reconnaître les chiens et les chats. Tu ne lui donnes pas une liste de critères. Tu lui montres des animaux en disant chien, chat, chien, chat. Et au bout d'un moment, il devine tout seul."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Et le machine learning, c'est ça mais avec des chiffres."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Voilà. Sauf qu'au lieu de quelques exemples, l'algorithme en voit des millions. Et au lieu de neurones biologiques, il a des paramètres mathématiques qu'il ajuste petit à petit."
+        },
+        {
+          "speaker": "LEA",
+          "text": "OK. Tu m'as parlé de trois grandes familles. C'est quoi ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Il y a l'apprentissage supervisé, l'apprentissage non supervisé, et l'apprentissage par renforcement. Ce sont trois manières différentes d'apprendre."
+        },
+        {
+          "speaker": "LEA",
+          "text": "On commence par le supervisé, c'est le plus connu ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Oui, et c'est aussi le plus utilisé. Apprentissage supervisé, ça veut dire qu'on a des données étiquetées. Pour chaque exemple, on connaît déjà la bonne réponse."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Tu peux donner un exemple concret du quotidien ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Le filtre anti-spam de ton mail. On lui a montré des millions de mails marqués spam ou pas spam par des humains. À partir de ça, il a appris à classer les nouveaux mails qui arrivent."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Et c'est pour ça qu'au début, il fait des erreurs et qu'on doit lui dire ce mail-là, c'est du spam."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Précisément. À chaque correction, il s'améliore. C'est l'essence du supervisé : on lui donne des exemples avec la bonne réponse, et il apprend à généraliser."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Quels autres exemples tu vois ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "La reconnaissance vocale de Siri ou de ton GPS. La détection de fraude bancaire. L'estimation du prix d'une maison à partir de ses caractéristiques. La traduction automatique. Le diagnostic médical assisté par IA."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Ah donc beaucoup d'applications très concrètes."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Oui, c'est vraiment la famille la plus utilisée en pratique. Mais elle a un coût caché : il faut des humains pour étiqueter les données."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Ah oui, parce que pour avoir un million de mails étiquetés spam, quelqu'un a dû le faire."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Exactement. C'est un travail énorme et souvent invisible. Il y a des entreprises entières dans le monde où des gens passent leurs journées à étiqueter des images, à transcrire de l'audio, à corriger des prédictions."
+        },
+        {
+          "speaker": "LEA",
+          "text": "C'est un peu la face cachée de l'IA dont on ne parle pas assez."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Tout à fait. Quand on dit l'IA reconnaît les piétons sur la route, en réalité c'est : des milliers d'humains ont étiqueté des piétons sur des photos, et l'algorithme a appris de leur travail."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Bon, deuxième famille : non supervisé. C'est quoi la différence ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Là, on n'a pas d'étiquettes. On a juste des données brutes, et on demande à l'algorithme de trouver lui-même des structures, des regroupements, des motifs cachés."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Donc pas de bonne réponse. L'algorithme se débrouille."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Voilà. Et c'est plus difficile à évaluer parce qu'on ne sait pas si la réponse est bonne ou mauvaise. Mais c'est très utile."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Exemple concret ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "La segmentation client. Imagine une entreprise qui a des millions de clients. Elle donne toutes leurs données d'achat à un algorithme, et lui demande : trouve-moi des groupes de clients qui se ressemblent."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Et l'algorithme va trouver tout seul que tel groupe achète plutôt le matin, tel autre groupe achète plutôt des produits bio, etc."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Exactement. Sans qu'on lui ait dit ces catégories, il les découvre. Ça aide à mieux cibler les campagnes marketing par exemple."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Autres exemples ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "La détection d'anomalies. Sur un compte bancaire, repérer des transactions inhabituelles. Sur un réseau informatique, repérer une cyberattaque qui ne ressemble à rien de connu."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Donc trouver ce qui est bizarre par rapport au reste."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Voilà. Et puis il y a la réduction de dimensions, qui sert à visualiser des données complexes. Et la recommandation, comme quand Netflix te propose des films."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Ah Netflix c'est du non supervisé ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "C'est un mélange en réalité. Mais il y a une grosse partie qui consiste à regrouper les utilisateurs qui se ressemblent, sans étiquette préalable. Donc plutôt non supervisé."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Bon, troisième famille : l'apprentissage par renforcement. Là j'avoue, ça me parle moins."
+        },
+        {
+          "speaker": "MARC",
+          "text": "C'est la plus fascinante des trois je trouve. L'idée : un agent agit dans un environnement, et apprend par essais et erreurs en recevant des récompenses ou des punitions."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Comme un enfant qui apprend qu'en touchant le four chaud il se brûle ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Exactement la bonne analogie. L'algorithme essaie une action, voit le résultat, et ajuste sa stratégie. Au bout de millions d'essais, il développe une politique de comportement très efficace."
+        },
+        {
+          "speaker": "LEA",
+          "text": "L'exemple le plus célèbre, c'est quoi ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "AlphaGo, en 2016. Une IA qui a battu le champion du monde de go. Le go, c'est un jeu où il y a plus de combinaisons possibles que d'atomes dans l'univers. Impossible à résoudre par force brute."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Et comment elle a appris ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "En jouant des millions de parties contre elle-même. À chaque victoire, elle renforçait les coups qui avaient mené au succès. Petit à petit, elle a développé une intuition stratégique surhumaine."
+        },
+        {
+          "speaker": "LEA",
+          "text": "C'est dingue. Donc ça marche pour les jeux. Et ailleurs ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Robotique : un robot qui apprend à marcher en tombant des milliers de fois en simulation. Voitures autonomes : apprendre à conduire dans toutes les situations. Optimisation énergétique : Google a réduit la conso de ses data centers de 40 pourcent comme ça."
+        },
+        {
+          "speaker": "LEA",
+          "text": "40 pourcent c'est énorme. Et plus récemment ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Le plus excitant, c'est que ChatGPT et les autres grands modèles utilisent une variante d'apprentissage par renforcement pour améliorer leurs réponses, à partir de retours humains. Ça s'appelle le RLHF."
+        },
+        {
+          "speaker": "LEA",
+          "text": "RLHF, on en parlera dans un futur épisode j'imagine."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Oui, c'est un gros sujet quand on parlera des LLM. Pour l'instant retenez juste : récompense pour bonne réponse, punition pour mauvaise, et l'IA apprend à bien répondre."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Marc, j'aimerais qu'on parle d'un truc important : qu'est-ce qui peut mal tourner avec le machine learning ? Parce qu'on parle souvent des succès."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Excellente question. Plusieurs pièges classiques. Le premier, c'est le surapprentissage, ou overfitting en anglais. C'est quand l'algorithme apprend par cœur les exemples au lieu de comprendre la règle générale."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Comme un élève qui mémorise les corrigés sans comprendre le cours."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Parfait. Il aura 20 sur 20 sur les exercices vus en classe, mais 0 sur 20 face à un nouveau problème. C'est exactement le défaut d'une IA qui surapprend."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Comment on évite ça ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "On garde une partie des données de côté, qu'on appelle données de test, pour vérifier que l'algorithme généralise bien. C'est la base de tout projet de machine learning sérieux."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Et les autres pièges ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Le biais des données. Si tes données sont biaisées, ton modèle le sera aussi. Des cas célèbres : un système de recrutement qui discriminait les femmes parce qu'il avait été entraîné sur les CV historiques d'une boîte qui embauchait surtout des hommes."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Donc il a appris à reproduire le biais."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Exactement. L'IA n'est pas raciste ou sexiste par elle-même. Mais elle peut amplifier les biais existants dans les données. Et c'est très difficile à détecter et à corriger."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Et un dernier piège ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "La corrélation n'est pas la causalité. Une IA peut découvrir que les ventes de glaces et les noyades augmentent en même temps. Elle ne comprendra pas que c'est l'été qui cause les deux. Elle pourrait conclure que les glaces causent les noyades."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Ça fait peur dit comme ça."
+        },
+        {
+          "speaker": "MARC",
+          "text": "C'est pour ça qu'il faut toujours garder un humain dans la boucle. Le machine learning trouve des patterns, mais il ne comprend pas le monde. C'est un outil très puissant, mais aveugle."
+        },
+        {
+          "speaker": "LEA",
+          "text": "On approche de la fin Marc. On récapitule ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Trois familles. Supervisé : on a des étiquettes, on apprend à prédire. Non supervisé : pas d'étiquette, on cherche des structures. Par renforcement : essais, erreurs, récompenses."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Et trois pièges principaux."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Surapprentissage, biais des données, et confusion entre corrélation et causalité. Ces trois pièges expliquent la majorité des échecs de projets IA."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Le machine learning, c'est donc puissant mais pas magique."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Voilà le bon résumé. Dans le prochain épisode, on va plonger dans les réseaux de neurones, qui sont au cœur de la révolution actuelle. On verra concrètement comment un neurone artificiel fonctionne."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Hâte d'y être. Merci à tous, et à très vite sur Studio·IA !"
+        }
+      ]
+    },
+    {
+      "id": "reseaux",
+      "title": "Réseaux de neurones — sous le capot",
+      "description": "Neurones artificiels, couches, rétropropagation, expliqué avec des analogies simples.",
+      "level": "Intermédiaire",
+      "duration": "~20 min",
+      "lines": [
+        {
+          "speaker": "LEA",
+          "text": "Bienvenue dans Studio·IA. Aujourd'hui, on rentre dans le moteur de l'IA moderne : les réseaux de neurones. Marc, ça va être technique ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Un peu, mais on va tout déballer en douceur. À la fin de l'épisode, vous comprendrez vraiment comment ça marche, sans une seule équation. Promis."
+        },
+        {
+          "speaker": "LEA",
+          "text": "OK alors première question naïve : c'est quoi un réseau de neurones ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "C'est un modèle mathématique inspiré, très lointainement, du cerveau humain. L'idée : connecter ensemble des unités très simples, les neurones artificiels, pour faire émerger un comportement complexe."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Très lointainement, tu insistes."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Oui, parce que c'est important. Un neurone biologique est infiniment plus complexe qu'un neurone artificiel. L'analogie est utile pour comprendre, mais ne la pousse pas trop loin."
+        },
+        {
+          "speaker": "LEA",
+          "text": "OK, alors c'est quoi un neurone artificiel concrètement ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "C'est juste une petite fonction mathématique. Elle prend plusieurs nombres en entrée, elle les multiplie chacun par un poids, elle les additionne, et elle sort un nombre."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Attends, juste une multiplication et une addition ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Voilà. C'est ridiculement simple un neurone tout seul. La magie vient de l'assemblage. Un neurone seul ne sait rien faire. Mais des millions connectés, ça change tout."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Donne-moi une image. Imagine un neurone qui décide si je dois sortir mon parapluie."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Parfait. Le neurone reçoit en entrée trois informations : il pleut ou pas, il fait froid ou pas, je suis pressé ou pas. Disons 1 pour oui, 0 pour non."
+        },
+        {
+          "speaker": "LEA",
+          "text": "OK, donc trois entrées."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Le neurone va donner un poids à chaque entrée. Disons : pluie, poids très fort, 5. Froid, poids moyen, 2. Pressé, poids faible, 1. Le neurone calcule : entrée fois poids, additionne tout."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Donc s'il pleut, je suis pressé, mais pas froid, ça fait 5 fois 1 plus 2 fois 0 plus 1 fois 1, ça fait 6."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Bravo. Et le neurone a un seuil, disons 4. Si la somme dépasse 4, le neurone s'active : il dit oui, prends le parapluie. Sinon, il dit non."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Donc 6 dépasse 4, je prends le parapluie. C'est tout ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "C'est tout. Un neurone artificiel basique, c'est ça. Une multiplication, une somme, un seuil. Et la sortie, c'est un autre nombre qui peut alimenter le neurone suivant."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Et le neurone, qui décide des poids ? 5 pour pluie, 2 pour froid, ce n'est pas évident."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Excellente question, tu touches le cœur du problème. Personne ne décide les poids à l'avance. Le réseau les apprend tout seul à partir des données. C'est ça l'apprentissage."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Comment il les apprend ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "On y vient juste après. Avant, il faut comprendre comment les neurones se connectent. Un seul neurone, c'est très limité. Le vrai pouvoir vient quand on les empile en couches."
+        },
+        {
+          "speaker": "LEA",
+          "text": "En couches, comme un mille-feuilles ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Exactement. La couche d'entrée reçoit les données brutes, par exemple les pixels d'une photo. Puis il y a des couches cachées au milieu qui transforment ces données. Et enfin une couche de sortie qui donne le résultat."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Pourquoi on les appelle cachées ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Parce qu'on ne voit pas directement ce qu'elles font. On voit l'entrée et la sortie, mais ce qui se passe au milieu, c'est une boîte noire. Et c'est un vrai problème d'interprétabilité dont on reparlera."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Et chaque neurone d'une couche est connecté à tous les neurones de la couche suivante ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Dans un réseau classique oui. C'est ce qu'on appelle un réseau dense ou pleinement connecté. Et selon le nombre de neurones et de couches, tu peux avoir des millions, voire des milliards de connexions à apprendre."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Des milliards. C'est ça qu'on appelle l'apprentissage profond ou deep learning ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Exactement. Deep learning veut juste dire réseau de neurones avec beaucoup de couches. Profond, parce qu'il y a beaucoup d'étages dans le bâtiment, si tu veux."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Et plus c'est profond, mieux c'est ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Pas toujours. Plus c'est profond, plus le réseau peut apprendre des concepts complexes, mais plus c'est dur à entraîner et plus ça demande de données et de puissance. Il y a un équilibre à trouver."
+        },
+        {
+          "speaker": "LEA",
+          "text": "OK, revenons à l'apprentissage. Comment le réseau apprend ses poids ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "On lui présente un exemple. Disons une photo de chat. On regarde ce qu'il prédit. Au début, c'est aléatoire, il dit chien. Ensuite on calcule l'erreur, c'est-à-dire à quel point il s'est trompé."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Et ensuite il corrige ses poids."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Voilà. Mais comment ? C'est là qu'intervient l'algorithme magique : la rétropropagation. C'est l'idée la plus importante du deep learning."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Rétropropagation, ça veut dire propager en arrière ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Exactement. L'idée : on prend l'erreur à la sortie, et on la fait remonter à travers toutes les couches du réseau. Pour chaque neurone, on calcule à quel point il a contribué à l'erreur."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Comme une enquête à rebours."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Exactement. C'est ça que fait la rétropropagation. Chaque connexion est pointée du doigt : tu as contribué à l'erreur de tant. Et on ajuste son poids un tout petit peu pour réduire l'erreur la prochaine fois."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Un tout petit peu, parce que ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Parce qu'on ne veut pas brutaliser le réseau. Si on change tout d'un coup, il va oublier ce qu'il avait appris avant. On fait des micro-ajustements, par exemple 0,001. C'est ce qu'on appelle le taux d'apprentissage."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Donc on répète ça pour chaque exemple."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Pour des millions d'exemples. Le réseau voit une photo, prédit, on corrige. Photo suivante, prédit, on corrige. Petit à petit, les poids convergent vers une configuration qui marche bien."
+        },
+        {
+          "speaker": "LEA",
+          "text": "C'est lent ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Très. C'est pour ça qu'on utilise des cartes graphiques, des GPU. Elles font des millions de multiplications en parallèle. Un grand modèle peut s'entraîner pendant des semaines sur des milliers de GPU."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Des semaines, des milliers de GPU. Ça coûte combien ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Pour les modèles de pointe comme ceux d'OpenAI ou d'Anthropic, ça peut coûter des dizaines, voire des centaines de millions de dollars par entraînement. C'est un sport très cher."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Marc, j'aimerais qu'on parle d'un truc : qu'est-ce que les neurones apprennent vraiment dans les couches cachées ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Question fascinante. Pour la reconnaissance d'images, les chercheurs ont remarqué quelque chose d'extraordinaire. Les premières couches apprennent des choses très simples."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Comme quoi ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Des bords, des contours, des changements de couleur. Très basique. Les couches du milieu combinent ces bords pour reconnaître des formes : des cercles, des coins, des textures."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Et les couches du haut ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Elles combinent ces formes pour reconnaître des concepts de plus en plus abstraits. Une couche peut reconnaître des yeux, une autre des visages entiers, une autre des espèces animales."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Comme une hiérarchie qui va du simple au complexe."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Exactement. Et personne ne lui a dit de faire ça. Cette hiérarchie émerge toute seule de l'apprentissage. C'est un des trucs les plus beaux et mystérieux du deep learning."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Mystérieux dans le sens où on ne comprend pas pourquoi ça marche ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "On comprend la mécanique mais on ne comprend pas vraiment pourquoi cette hiérarchie émerge. Pourquoi ces couches précisément. C'est un domaine de recherche super actif qu'on appelle l'interprétabilité."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Bon, parlons d'un autre type de réseau qu'on entend partout : les réseaux de convolution, les CNN."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Les CNN, pour Convolutional Neural Networks, sont une variante très importante. Ils sont conçus spécialement pour les images. Au lieu de connecter chaque neurone à tous les pixels, ils utilisent des petits filtres."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Des filtres comme dans Photoshop ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "L'idée est très proche en fait. Un filtre, c'est une petite grille de poids qu'on glisse sur l'image. Il va détecter par exemple les bords verticaux, ou une texture particulière. Et le réseau apprend tout seul quels filtres lui sont utiles."
+        },
+        {
+          "speaker": "LEA",
+          "text": "C'est ces réseaux qui ont permis la révolution en vision par ordinateur ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Exactement. En 2012, un réseau appelé AlexNet a battu tous les records dans une compétition de reconnaissance d'images. C'est le moment où le deep learning a vraiment décollé."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Et il y a aussi les RNN, les réseaux récurrents."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Oui. Les RNN sont conçus pour les séquences : du texte, de la parole, des séries temporelles. Ils ont une notion de mémoire : la sortie d'une étape devient une entrée pour l'étape suivante."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Donc ils peuvent traiter du langage par exemple."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Pendant longtemps oui, c'était la référence pour le langage. Mais en 2017, ils ont été détrônés par une nouvelle architecture qui a tout changé : les Transformers. Ce sera le sujet du prochain épisode."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Ah le grand mystère ChatGPT. On approche."
+        },
+        {
+          "speaker": "MARC",
+          "text": "On approche oui. Mais avant de finir, je veux insister sur quelque chose : malgré la complexité, à la base, un réseau de neurones c'est juste empiler des multiplications, des additions, et des seuils. Tout le reste, c'est de l'ingéniosité d'assemblage."
+        },
+        {
+          "speaker": "LEA",
+          "text": "C'est rassurant et vertigineux à la fois."
+        },
+        {
+          "speaker": "MARC",
+          "text": "C'est exactement ça. Rassurant parce que c'est compréhensible. Vertigineux parce que de cet empilement simple émerge des comportements qui ressemblent à de l'intelligence."
+        },
+        {
+          "speaker": "LEA",
+          "text": "On récapitule Marc ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Un neurone artificiel, c'est multiplications, somme, seuil. On les empile en couches successives. La première couche apprend des concepts simples, les couches suivantes des concepts de plus en plus complexes."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Et l'apprentissage ?"
+        },
+        {
+          "speaker": "MARC",
+          "text": "Par rétropropagation. On présente un exemple, on mesure l'erreur, on remonte à travers le réseau pour ajuster chaque poids un tout petit peu. Répété sur des millions d'exemples."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Et c'est ce qui a permis l'IA moderne."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Voilà. Tout ce que tu vois aujourd'hui, ChatGPT, les voitures autonomes, la traduction automatique, tout repose sur ces principes. Avec des architectures de plus en plus malines."
+        },
+        {
+          "speaker": "LEA",
+          "text": "Dans le prochain épisode, on parle des Transformers, qui sont l'architecture derrière ChatGPT et compagnie."
+        },
+        {
+          "speaker": "MARC",
+          "text": "Et vous allez voir, c'est encore plus fascinant. Merci à tous, et à très bientôt sur Studio·IA !"
+        }
+      ]
+    }
+  ]
+}
